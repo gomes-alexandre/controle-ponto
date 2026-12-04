@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+
+    <title>Controle de Ponto Pro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <h1>Controle de Ponto Pro</h1>
+            <p>Gestão Inteligente de Jornada e Banco de Horas</p>
+        </header>
+
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+        <section class="dashboard" aria-label="Resumo">
+
+            <article class="card">
+                <div class="card-icone">⏱️</div>
+                <div>
+                    <h3>Banco de Horas</h3>
+                    <span id="saldoTotal">+00:00</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-icone">📈</div>
+                <div>
+                    <h3>Horas Positivas</h3>
+                    <span id="horasPositivas">+00:00</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-icone">📉</div>
+                <div>
+                    <h3>Horas Negativas</h3>
+                    <span id="horasNegativas">-00:00</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-icone">📅</div>
+                <div>
+                    <h3>Dias Trabalhados</h3>
+                    <span id="diasTrabalhados">0</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-icone">🎯</div>
+                <div>
+                    <h3>Meta do Mês</h3>
+                    <span id="metaMensal">0%</span>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="painel painel-grafico">
+            <h2 class="painel-titulo">Evolução do Banco de Horas</h2>
+            <div class="grafico-area">
+                <canvas id="graficoBancoHoras"></canvas>
+            </div>
+        </section>
+
+        <section class="painel">
+            <h2 class="painel-titulo" id="tituloFormulario">Novo Registro</h2>
+
+            <form id="formPonto" class="form-grid">
+
+                <div class="campo">
+                    <label for="data">Data</label>
+                    <input type="date" id="data" required>
+                </div>
+
+                <div class="campo">
+                    <label for="entrada">Entrada</label>
+                    <input type="time" id="entrada" required>
+                </div>
+
+                <div class="campo">
+                    <label for="saidaAlmoco">Saída Almoço</label>
+                    <input type="time" id="saidaAlmoco" required>
+                </div>
+
+                <div class="campo">
+                    <label for="retornoAlmoco">Retorno Almoço</label>
+                    <input type="time" id="retornoAlmoco" required>
+                </div>
+
+                <div class="campo">
+                    <label for="saidaFinal">Saída Final</label>
+                    <input type="time" id="saidaFinal" required>
+                </div>
+
+                <div class="form-acoes">
+                    <button type="submit" id="btnSalvar" class="btn btn--grande">Salvar Registro</button>
+                    <button type="button" id="btnCancelar" class="btn btn--secundario btn--grande" hidden>Cancelar
+                        edição</button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="painel">
+            <h2 class="painel-titulo">Registros de Ponto</h2>
+
+            <div class="barra-filtro">
+                <div class="campo">
+                    <label for="filtroMes">Filtrar por Mês</label>
+                    <input type="month" id="filtroMes">
+                </div>
+
+                <button type="button" id="btnExportar" class="btn">Exportar para Excel</button>
+            </div>
+
+            <div class="tabela-area">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Entrada</th>
+                            <th>Saída Almoço</th>
+                            <th>Retorno</th>
+                            <th>Saída Final</th>
+                            <th>Horas Trabalhadas</th>
+                            <th>Saldo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaRegistros"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

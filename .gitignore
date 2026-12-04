@@ -1,0 +1,13 @@
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+
+# Exportações geradas pelo app
+*.xlsx
+
+# Dependências (caso use npm no futuro)
+node_modules/

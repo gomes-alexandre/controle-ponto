@@ -1,0 +1,447 @@
+/* ===== Variáveis ===== */
+
+:root {
+    --fundo-1: #0f172a;
+    --fundo-2: #1e293b;
+    --primaria: #2563eb;
+    --secundaria: #38bdf8;
+    --destaque: #60a5fa;
+
+    --texto: #ffffff;
+    --texto-suave: #cbd5e1;
+    --texto-mudo: #94a3b8;
+
+    --positivo: #22c55e;
+    --negativo: #ef4444;
+
+    --vidro: rgba(255, 255, 255, .05);
+    --vidro-forte: rgba(255, 255, 255, .08);
+    --borda: rgba(255, 255, 255, .1);
+
+    --raio-p: 12px;
+    --raio-m: 16px;
+    --raio-g: 24px;
+
+    --espaco: 20px;
+    --gradiente: linear-gradient(135deg, var(--primaria), var(--secundaria));
+}
+
+/* ===== Base ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    padding: var(--espaco);
+    font-family: "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at top left, var(--primaria), var(--fundo-1) 40%),
+        linear-gradient(135deg, var(--fundo-1), var(--fundo-2));
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--texto);
+    color-scheme: dark;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: var(--vidro);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-g);
+    box-shadow: 0 0 40px rgba(37, 99, 235, .25);
+}
+
+/* ===== Cabeçalho ===== */
+
+.cabecalho {
+    text-align: center;
+}
+
+.cabecalho h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--destaque), var(--secundaria), #93c5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(96, 165, 250, .6));
+}
+
+.cabecalho p {
+    color: var(--texto-suave);
+}
+
+/* ===== Mensagem ===== */
+
+.mensagem {
+    padding: 14px 18px;
+    border-radius: var(--raio-p);
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.mensagem[hidden] {
+    display: none;
+}
+
+.mensagem--erro {
+    background: rgba(239, 68, 68, .15);
+    border-color: rgba(239, 68, 68, .4);
+    color: #fca5a5;
+}
+
+.mensagem--sucesso {
+    background: rgba(34, 197, 94, .15);
+    border-color: rgba(34, 197, 94, .4);
+    color: #86efac;
+}
+
+/* ===== Dashboard ===== */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--espaco);
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: var(--vidro-forte);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: var(--raio-g);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px rgba(59, 130, 246, .5);
+}
+
+.card-icone {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 28px;
+    border-radius: var(--raio-m);
+    background: rgba(59, 130, 246, .15);
+    border: 1px solid rgba(59, 130, 246, .2);
+}
+
+.card h3 {
+    color: var(--texto-mudo);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.card span {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* ===== Painéis ===== */
+
+.painel {
+    padding: 25px;
+    background: var(--vidro);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-g);
+}
+
+.painel-titulo {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #93c5fd;
+}
+
+.grafico-area {
+    position: relative;
+    height: 340px;
+}
+
+/* ===== Formulário ===== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaco);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    color: var(--texto);
+    background: var(--vidro);
+    border: 1px solid rgba(96, 165, 250, .3);
+    border-radius: var(--raio-m);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--destaque);
+    box-shadow: 0 0 20px rgba(96, 165, 250, .4);
+}
+
+.form-acoes {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: var(--espaco);
+}
+
+.form-acoes .btn {
+    flex: 1;
+}
+
+/* ===== Botões ===== */
+
+.btn {
+    border: none;
+    border-radius: var(--raio-m);
+    padding: 14px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+    background: var(--gradiente);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(59, 130, 246, .7);
+}
+
+.btn[hidden] {
+    display: none;
+}
+
+.btn--grande {
+    height: 60px;
+    font-size: 18px;
+}
+
+.btn--pequeno {
+    padding: 8px 14px;
+    font-size: 13px;
+    margin: 2px;
+}
+
+.btn--secundario {
+    background: var(--vidro-forte);
+    border: 1px solid var(--borda);
+}
+
+.btn--perigo {
+    background: linear-gradient(135deg, #dc2626, var(--negativo));
+}
+
+/* ===== Filtro e tabela ===== */
+
+.barra-filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--espaco);
+    margin-bottom: var(--espaco);
+}
+
+.barra-filtro .campo {
+    width: 260px;
+    max-width: 100%;
+}
+
+.tabela-area {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: var(--gradiente);
+}
+
+th,
+td {
+    padding: 15px 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+th {
+    color: var(--texto);
+    padding: 18px;
+}
+
+tbody tr {
+    transition: background .3s;
+}
+
+tbody tr:nth-child(odd) {
+    background: var(--vidro-forte);
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, .04);
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, .14);
+}
+
+tbody tr.linha-edicao {
+    outline: 2px solid var(--destaque);
+    outline-offset: -2px;
+}
+
+.vazio {
+    padding: 30px;
+    color: var(--texto-mudo);
+}
+
+/* ===== Saldo e status ===== */
+
+.texto--positivo {
+    color: var(--positivo);
+    font-weight: bold;
+}
+
+.texto--negativo {
+    color: var(--negativo);
+    font-weight: bold;
+}
+
+.texto--neutro {
+    color: var(--texto-mudo);
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 40px;
+    font-weight: 600;
+}
+
+.badge--positivo {
+    background: rgba(34, 197, 94, .15);
+    color: var(--positivo);
+}
+
+.badge--negativo {
+    background: rgba(239, 68, 68, .15);
+    color: var(--negativo);
+}
+
+.badge--neutro {
+    background: rgba(148, 163, 184, .15);
+    color: var(--texto-mudo);
+}
+
+/* ===== Responsivo ===== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .painel {
+        padding: 18px 15px;
+    }
+
+    .card span {
+        font-size: 1.5rem;
+    }
+
+    .grafico-area {
+        height: 280px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-acoes {
+        flex-direction: column;
+    }
+
+    .barra-filtro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .barra-filtro .campo {
+        width: 100%;
+    }
+
+    /* tabela vira lista de cartões */
+    table {
+        min-width: 0;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        display: block;
+        margin-bottom: 15px;
+        border-radius: var(--raio-m);
+        overflow: hidden;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+
+    td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #93c5fd;
+    }
+}
